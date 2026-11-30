@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "biocorrida",
+  "title": "BioCorrida",
+  "author": "Yasmin",
+  "authorClass": "8º ano B",
+  "discipline": "Ciências",
+  "grades": ["8º ano"],
+  "tags": ["ciências", "corpo humano", "sistema reprodutor", "corrida", "8º ano"],
+  "description": "Corrida microscópica dentro do corpo humano sobre os órgãos e funções dos sistemas reprodutores masculino e feminino.",
+  "instructions": "Responda corretamente às 10 perguntas antes que o tempo acabe para acelerar na pista. Use a Poção de Atraso quando estiver disponível para deixar o adversário mais lento e cruzar a linha de chegada primeiro.",
+  "duration": "2-4 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }
