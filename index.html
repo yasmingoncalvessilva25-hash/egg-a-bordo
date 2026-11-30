@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioCorrida — Ciências 8º Ano</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container" id="app">
+    <!-- Cabeçalho do jogo -->
+    <header class="cabecalho">
+      <div class="titulo-grupo">
+        <span class="emblema">🔬 8º Ano • Ciências</span>
+        <h1>BioCorrida</h1>
+      </div>
+      <div class="controles-topo">
+        <span class="placar-badge" id="placar-texto">Rodada 1/10 • 0 pts</span>
+        <button type="button" class="btn-icone" id="btn-tema" aria-label="Alternar tema claro ou escuro">
+          🌓 Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Tela Inicial -->
+    <section class="tela ativa" id="tela-inicio" aria-labelledby="titulo-inicio">
+      <div class="cartao-destaque">
+        <h2 id="titulo-inicio">Corrida Microscópica!</h2>
+        <p>
+          Acelere pelos canais do corpo humano respondendo perguntas sobre os
+          <strong>sistemas reprodutores masculino e feminino</strong>.
+        </p>
+        <ul class="lista-regras">
+          <li>🧬 <strong>10 perguntas</strong> que ficam mais difíceis e rápidas a cada rodada.</li>
+          <li>⚡ <strong>Acerte rápido</strong> para avançar antes do adversário.</li>
+          <li>🧪 Clique na <strong>Poção de Atraso</strong> quando aparecer para deixar o rival mais lento!</li>
+        </ul>
+        <button type="button" class="btn-principal" id="btn-iniciar">
+          Iniciar Corrida
+        </button>
+      </div>
+    </section>
+
+    <!-- Tela da Corrida -->
+    <section class="tela" id="tela-jogo" aria-label="Área da corrida">
+      <!-- Pista de corrida microscópica -->
+      <div class="pista-container">
+        <div class="info-pista">
+          <span>Largada</span>
+          <span class="aviso-status" id="status-corrida">Prepare-se!</span>
+          <span>🏁 Chegada</span>
+        </div>
+
+        <div class="pista" role="img" aria-label="Pista mostrando o progresso do jogador e do adversário">
+          <div class="linha-chegada"></div>
+
+          <!-- Corredor Jogador -->
+          <div class="raia">
+            <span class="nome-raia">Você</span>
+            <div class="trilho">
+              <div class="progresso-trilho jogador" id="barra-jogador"></div>
+              <div class="corredor jogador" id="corredor-jogador" style="left: 0%;">
+                🧫
+              </div>
+            </div>
+          </div>
+
+          <!-- Corredor Adversário -->
+          <div class="raia">
+            <span class="nome-raia">Rival</span>
+            <div class="trilho">
+              <div class="progresso-trilho rival" id="barra-rival"></div>
+              <div class="corredor rival" id="corredor-rival" style="left: 0%;">
+                🦠
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de tempo e botão da Poção de Atraso -->
+      <div class="barra-acao">
+        <div class="tempo-box">
+          <div class="tempo-topo">
+            <span>⏱️ Tempo da pergunta</span>
+            <strong id="tempo-segundos">15.0s</strong>
+          </div>
+          <div class="tempo-fundo">
+            <div class="tempo-preenchimento" id="barra-tempo"></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-pocao"
+          id="btn-pocao"
+          disabled
+          aria-live="polite"
+        >
+          🧪 Poção carregando...
+        </button>
+      </div>
+
+      <!-- Cartão da Pergunta -->
+      <div class="cartao-pergunta">
+        <div class="meta-pergunta">
+          <span class="nivel-tag" id="nivel-pergunta">Nível 1 • Fácil</span>
+          <span class="dica-rival" id="alerta-rival" role="status"></span>
+        </div>
+        <h2 class="texto-pergunta" id="texto-pergunta">Carregando pergunta...</h2>
+
+        <div class="opcoes-grid" id="lista-opcoes">
+          <!-- Opções geradas pelo game.js -->
+        </div>
+
+        <!-- Explicação educativa após cada resposta -->
+        <div class="caixa-feedback oculto" id="caixa-feedback" role="status" aria-live="polite">
+          <p class="titulo-feedback" id="titulo-feedback"></p>
+          <p class="explicacao-feedback" id="explicacao-feedback"></p>
+          <button type="button" class="btn-principal btn-proxima" id="btn-proxima">
+            Próxima Pergunta ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela Final -->
+    <section class="tela" id="tela-fim" aria-labelledby="titulo-fim">
+      <div class="cartao-destaque resultado">
+        <div class="trofeu" id="icone-resultado">🏆</div>
+        <h2 id="titulo-fim">Fim da Corrida!</h2>
+        <p class="mensagem-final" id="mensagem-final"></p>
+
+        <div class="resumo-numeros">
+          <div class="stat">
+            <span>Acertos</span>
+            <strong id="final-acertos">0/10</strong>
+          </div>
+          <div class="stat">
+            <span>Pontuação</span>
+            <strong id="final-pontos">0</strong>
+          </div>
+          <div class="stat">
+            <span>Tempo Total</span>
+            <strong id="final-tempo">0s</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn-principal" id="btn-reiniciar">
+          Jogar Novamente
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
