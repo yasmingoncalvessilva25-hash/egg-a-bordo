@@ -25,14 +25,14 @@
     <!-- Tela Inicial -->
     <section class="tela ativa" id="tela-inicio" aria-labelledby="titulo-inicio">
       <div class="cartao-destaque">
-        <h2 id="titulo-inicio">Corrida Microscópica!</h2>
+        <h2 id="titulo-inicio">Corrida no Laboratório!</h2>
         <p>
-          Acelere pelos canais do corpo humano respondendo perguntas sobre os
+          Corra pelo laboratório de Ciências respondendo perguntas sobre os
           <strong>sistemas reprodutores masculino e feminino</strong>.
         </p>
         <ul class="lista-regras">
           <li>🧬 <strong>10 perguntas</strong> que ficam mais difíceis e rápidas a cada rodada.</li>
-          <li>⚡ <strong>Acerte rápido</strong> para avançar antes do adversário.</li>
+          <li>🏃 <strong>Acerte rápido</strong> para seu corredor disparar na frente!</li>
           <li>🧪 Clique na <strong>Poção de Atraso</strong> quando aparecer para deixar o rival mais lento!</li>
         </ul>
         <button type="button" class="btn-principal" id="btn-iniciar">
@@ -43,35 +43,44 @@
 
     <!-- Tela da Corrida -->
     <section class="tela" id="tela-jogo" aria-label="Área da corrida">
-      <!-- Pista de corrida microscópica -->
+      <!-- Cenário do Laboratório com Pista de Corrida -->
       <div class="pista-container">
         <div class="info-pista">
-          <span>Largada</span>
+          <span>🚦 Largada</span>
           <span class="aviso-status" id="status-corrida">Prepare-se!</span>
           <span>🏁 Chegada</span>
         </div>
 
-        <div class="pista" role="img" aria-label="Pista mostrando o progresso do jogador e do adversário">
+        <!-- Parede e prateleiras do laboratório -->
+        <div class="cenario-laboratorio" role="img" aria-label="Corrida entre duas pessoas dentro de um laboratório de ciências">
+          <div class="prateleira-lab">
+            <span class="item-lab">🧪</span>
+            <span class="item-lab">🔬</span>
+            <span class="item-lab">⚗️</span>
+            <span class="item-lab">🧬</span>
+            <span class="item-lab">🧫</span>
+          </div>
+
           <div class="linha-chegada"></div>
 
-          <!-- Corredor Jogador -->
+          <!-- Raia 1: Jogador -->
           <div class="raia">
-            <span class="nome-raia">Você</span>
+            <span class="nome-raia jogador">Você</span>
             <div class="trilho">
               <div class="progresso-trilho jogador" id="barra-jogador"></div>
-              <div class="corredor jogador" id="corredor-jogador" style="left: 0%;">
-                🧫
+              <div class="corredor jogador correndo" id="corredor-jogador" style="left: 0%;">
+                <span class="boneco">🏃‍♀️</span>
               </div>
             </div>
           </div>
 
-          <!-- Corredor Adversário -->
+          <!-- Raia 2: Rival -->
           <div class="raia">
-            <span class="nome-raia">Rival</span>
+            <span class="nome-raia rival">Rival</span>
             <div class="trilho">
               <div class="progresso-trilho rival" id="barra-rival"></div>
-              <div class="corredor rival" id="corredor-rival" style="left: 0%;">
-                🦠
+              <div class="corredor rival correndo" id="corredor-rival" style="left: 0%;">
+                <span class="boneco">🏃‍♂️</span>
               </div>
             </div>
           </div>
@@ -83,7 +92,7 @@
         <div class="tempo-box">
           <div class="tempo-topo">
             <span>⏱️ Tempo da pergunta</span>
-            <strong id="tempo-segundos">15.0s</strong>
+            <strong id="tempo-segundos">18.0s</strong>
           </div>
           <div class="tempo-fundo">
             <div class="tempo-preenchimento" id="barra-tempo"></div>
