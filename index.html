@@ -1,166 +1,165 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioCorrida — Ciências 8º Ano</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Review - Caderno de Revisão</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container" id="app">
-    <!-- Cabeçalho do jogo -->
-    <header class="cabecalho">
-      <div class="titulo-grupo">
-        <span class="emblema">🔬 8º Ano • Ciências</span>
-        <h1>BioCorrida</h1>
-      </div>
-      <div class="controles-topo">
-        <span class="placar-badge" id="placar-texto">Rodada 1/10 • 0 pts</span>
-        <button type="button" class="btn-icone" id="btn-tema" aria-label="Alternar tema claro ou escuro">
-          🌓 Tema
-        </button>
-      </div>
-    </header>
-
-    <!-- Tela Inicial -->
-    <section class="tela ativa" id="tela-inicio" aria-labelledby="titulo-inicio">
-      <div class="cartao-destaque">
-        <h2 id="titulo-inicio">Corrida no Laboratório!</h2>
-        <p>
-          Corra pelo laboratório de Ciências respondendo perguntas sobre os
-          <strong>sistemas reprodutores masculino e feminino</strong>.
-        </p>
-        <ul class="lista-regras">
-          <li>🧬 <strong>10 perguntas</strong> que ficam mais difíceis e rápidas a cada rodada.</li>
-          <li>🏃 <strong>Acerte rápido</strong> para seu corredor disparar na frente!</li>
-          <li>🧪 Clique na <strong>Poção de Atraso</strong> quando aparecer para deixar o rival mais lento!</li>
-        </ul>
-        <button type="button" class="btn-principal" id="btn-iniciar">
-          Iniciar Corrida
-        </button>
-      </div>
-    </section>
-
-    <!-- Tela da Corrida -->
-    <section class="tela" id="tela-jogo" aria-label="Área da corrida">
-      <!-- Cenário do Laboratório com Pista de Corrida -->
-      <div class="pista-container">
-        <div class="info-pista">
-          <span>🚦 Largada</span>
-          <span class="aviso-status" id="status-corrida">Prepare-se!</span>
-          <span>🏁 Chegada</span>
-        </div>
-
-        <!-- Parede e prateleiras do laboratório -->
-        <div class="cenario-laboratorio" role="img" aria-label="Corrida entre duas pessoas dentro de um laboratório de ciências">
-          <div class="prateleira-lab">
-            <span class="item-lab">🧪</span>
-            <span class="item-lab">🔬</span>
-            <span class="item-lab">⚗️</span>
-            <span class="item-lab">🧬</span>
-            <span class="item-lab">🧫</span>
-          </div>
-
-          <div class="linha-chegada"></div>
-
-          <!-- Raia 1: Jogador -->
-          <div class="raia">
-            <span class="nome-raia jogador">Você</span>
-            <div class="trilho">
-              <div class="progresso-trilho jogador" id="barra-jogador"></div>
-              <div class="corredor jogador correndo" id="corredor-jogador" style="left: 0%;">
-                <span class="boneco">🏃‍♀️</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Raia 2: Rival -->
-          <div class="raia">
-            <span class="nome-raia rival">Rival</span>
-            <div class="trilho">
-              <div class="progresso-trilho rival" id="barra-rival"></div>
-              <div class="corredor rival correndo" id="corredor-rival" style="left: 0%;">
-                <span class="boneco">🏃‍♂️</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="mesa-escolar">
+    <!-- Caderno principal onde todo o jogo acontece -->
+    <main class="caderno" aria-label="Caderno de Revisão">
+      <!-- Espiral do caderno feita em CSS -->
+      <div class="espiral" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
       </div>
 
-      <!-- Barra de tempo e botão da Poção de Atraso -->
-      <div class="barra-acao">
-        <div class="tempo-box">
-          <div class="tempo-topo">
-            <span>⏱️ Tempo da pergunta</span>
-            <strong id="tempo-segundos">18.0s</strong>
-          </div>
-          <div class="tempo-fundo">
-            <div class="tempo-preenchimento" id="barra-tempo"></div>
-          </div>
+      <!-- Cabeçalho superior da folha -->
+      <header class="cabecalho-folha">
+        <div class="titulo-area">
+          <h1>Exam Review</h1>
+          <span class="subtitulo">Caderno de Revisão Escolar</span>
         </div>
-
-        <button
-          type="button"
-          class="btn-pocao"
-          id="btn-pocao"
-          disabled
-          aria-live="polite"
-        >
-          🧪 Poção carregando...
-        </button>
-      </div>
-
-      <!-- Cartão da Pergunta -->
-      <div class="cartao-pergunta">
-        <div class="meta-pergunta">
-          <span class="nivel-tag" id="nivel-pergunta">Nível 1 • Fácil</span>
-          <span class="dica-rival" id="alerta-rival" role="status"></span>
-        </div>
-        <h2 class="texto-pergunta" id="texto-pergunta">Carregando pergunta...</h2>
-
-        <div class="opcoes-grid" id="lista-opcoes">
-          <!-- Opções geradas pelo game.js -->
-        </div>
-
-        <!-- Explicação educativa após cada resposta -->
-        <div class="caixa-feedback oculto" id="caixa-feedback" role="status" aria-live="polite">
-          <p class="titulo-feedback" id="titulo-feedback"></p>
-          <p class="explicacao-feedback" id="explicacao-feedback"></p>
-          <button type="button" class="btn-principal btn-proxima" id="btn-proxima">
-            Próxima Pergunta ➡️
+        <div class="controles-topo">
+          <button type="button" id="btn-voltar" class="btn-icone escondido" aria-label="Voltar para matérias">
+            ← Matérias
+          </button>
+          <button type="button" id="btn-tema" class="btn-icone" aria-label="Alternar tema claro e escuro">
+            🌓 Tema
           </button>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- Tela Final -->
-    <section class="tela" id="tela-fim" aria-labelledby="titulo-fim">
-      <div class="cartao-destaque resultado">
-        <div class="trofeu" id="icone-resultado">🏆</div>
-        <h2 id="titulo-fim">Fim da Corrida!</h2>
-        <p class="mensagem-final" id="mensagem-final"></p>
+      <!-- TELA 1: Escolha das 4 matérias -->
+      <section id="tela-materias" class="tela ativa">
+        <p class="instrucao-folha">Escolha uma matéria para abrir a aba do caderno:</p>
+        <div class="grade-materias">
+          <button type="button" class="card-materia" data-materia="portugues">
+            <span class="etiqueta-cor cor-portugues"></span>
+            <strong>Português</strong>
+            <small>Classes de palavras, verbos, ortografia e interpretação</small>
+          </button>
 
-        <div class="resumo-numeros">
-          <div class="stat">
-            <span>Acertos</span>
-            <strong id="final-acertos">0/10</strong>
+          <button type="button" class="card-materia" data-materia="matematica">
+            <span class="etiqueta-cor cor-matematica"></span>
+            <strong>Matemática</strong>
+            <small>Operações, frações, porcentagem, equações e geometria</small>
+          </button>
+
+          <button type="button" class="card-materia" data-materia="ciencias">
+            <span class="etiqueta-cor cor-ciencias"></span>
+            <strong>Ciências</strong>
+            <small>Células, corpo humano, ecologia, matéria e energia</small>
+          </button>
+
+          <button type="button" class="card-materia" data-materia="geografia">
+            <span class="etiqueta-cor cor-geografia"></span>
+            <strong>Geografia</strong>
+            <small>Relevo, clima, Brasil, cartografia e população</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- TELA 2: Busca ou escolha do conteúdo da matéria -->
+      <section id="tela-conteudos" class="tela">
+        <div class="barra-materia-ativa">
+          <h2 id="titulo-materia-selecionada">Matéria</h2>
+        </div>
+
+        <label for="campo-busca" class="label-busca">
+          Digite o conteúdo da prova ou escolha um tópico abaixo:
+        </label>
+        <div class="caixa-busca">
+          <input
+            type="text"
+            id="campo-busca"
+            placeholder="Ex: frações, verbos, células, clima..."
+            autocomplete="off"
+          >
+          <button type="button" id="btn-limpar-busca" class="btn-secundario">Limpar</button>
+        </div>
+
+        <div id="lista-temas" class="lista-temas">
+          <!-- Os botões dos temas aparecem aqui via JavaScript -->
+        </div>
+      </section>
+
+      <!-- TELA 3: Jogo / Quiz no caderno com personagem apontando -->
+      <section id="tela-jogo" class="tela">
+        <div class="status-rodada">
+          <span id="badge-tema" class="badge">Tema</span>
+          <span id="contador-pergunta" class="contador">Questão 1 de 15</span>
+          <span id="nivel-dificuldade" class="nivel">Nível: Fácil</span>
+        </div>
+
+        <!-- Barra de progresso na folha -->
+        <div class="barra-progresso-fundo" aria-hidden="true">
+          <div id="barra-progresso-preenchida" class="barra-progresso-preenchida"></div>
+        </div>
+
+        <!-- Área da pergunta + personagem que aponta -->
+        <div class="area-pergunta-personagem">
+          <!-- Personagem desenhado em SVG puro que mexe o braço -->
+          <div class="personagem-box" aria-hidden="true">
+            <svg id="personagem-svg" viewBox="0 0 120 150" width="100" height="125">
+              <!-- Corpo / Camiseta escolar -->
+              <rect x="35" y="72" width="50" height="58" rx="14" fill="#3b82f6"/>
+              <!-- Gola -->
+              <path d="M48 72 L60 85 L72 72" fill="#ffffff"/>
+              <!-- Cabeça -->
+              <circle cx="60" cy="42" r="24" fill="#fcd34d"/>
+              <!-- Cabelo -->
+              <path d="M36 38 C36 16, 84 16, 84 38 C80 26, 40 26, 36 38 Z" fill="#1e293b"/>
+              <!-- Olhos -->
+              <circle cx="52" cy="40" r="3" fill="#1e293b"/>
+              <circle cx="68" cy="40" r="3" fill="#1e293b"/>
+              <!-- Sorriso -->
+              <path id="boca-personagem" d="M52 50 Q60 57 68 50" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Braço esquerdo (parado) -->
+              <path d="M36 82 L20 108" stroke="#fcd34d" stroke-width="9" stroke-linecap="round"/>
+              <!-- Braço direito (articulado - gira para apontar para as respostas!) -->
+              <g id="braco-apontador" class="braco-articulado">
+                <line x1="82" y1="80" x2="112" y2="80" stroke="#fcd34d" stroke-width="9" stroke-linecap="round"/>
+                <!-- Mãozinha apontando -->
+                <circle cx="114" cy="80" r="5" fill="#fcd34d"/>
+              </g>
+            </svg>
           </div>
-          <div class="stat">
-            <span>Pontuação</span>
-            <strong id="final-pontos">0</strong>
-          </div>
-          <div class="stat">
-            <span>Tempo Total</span>
-            <strong id="final-tempo">0s</strong>
+
+          <div class="enunciado-box">
+            <p id="texto-pergunta" class="texto-pergunta">Carregando pergunta...</p>
           </div>
         </div>
 
-        <button type="button" class="btn-principal" id="btn-reiniciar">
-          Jogar Novamente
-        </button>
-      </div>
-    </section>
-  </main>
+        <!-- Botões das 4 alternativas -->
+        <div id="lista-alternativas" class="lista-alternativas">
+          <!-- Gerado via JavaScript -->
+        </div>
+
+        <!-- Caixa de explicação quando acerta ou erra -->
+        <div id="caixa-feedback" class="caixa-feedback escondido" role="status" aria-live="polite">
+          <strong id="titulo-feedback">Resultado</strong>
+          <p id="texto-explicacao">Explicação aparecerá aqui.</p>
+          <button type="button" id="btn-proxima" class="btn-principal">Continuar</button>
+        </div>
+      </section>
+
+      <!-- TELA 4: Conclusão da revisão -->
+      <section id="tela-fim" class="tela">
+        <div class="carimbo-concluido">REVISÃO CONCLUÍDA!</div>
+        <h2 id="titulo-fim">Parabéns pelos estudos!</h2>
+        <p id="resumo-fim" class="texto-resumo">
+          Você completou todas as 15 questões deste tema e entendeu cada explicação.
+        </p>
+        <div class="acoes-fim">
+          <button type="button" id="btn-outro-tema" class="btn-principal">Estudar outro conteúdo</button>
+          <button type="button" id="btn-refazer" class="btn-secundario">Refazer este tema</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="game.js"></script>
 </body>
