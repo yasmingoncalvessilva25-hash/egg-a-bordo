@@ -1,16 +1,16 @@
 {
-  "slug": "biocorrida",
-  "title": "BioCorrida",
+  "slug": "exam-review",
+  "title": "Exam Review",
   "author": "Yasmin",
-  "authorClass": "8º ano B",
-  "discipline": "Ciências",
-  "grades": ["8º ano"],
-  "tags": ["ciências", "corpo humano", "sistema reprodutor", "corrida", "8º ano"],
-  "description": "Corrida microscópica dentro do corpo humano sobre os órgãos e funções dos sistemas reprodutores masculino e feminino.",
-  "instructions": "Responda corretamente às 10 perguntas antes que o tempo acabe para acelerar na pista. Use a Poção de Atraso quando estiver disponível para deixar o adversário mais lento e cruzar a linha de chegada primeiro.",
-  "duration": "2-4 min",
+  "authorClass": "8° ano B",
+  "discipline": "Português, Matemática, Ciências e Geografia",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["revisao", "prova", "portugues", "matematica", "ciencias", "geografia", "caderno"],
+  "description": "Caderno escolar interativo de revisão para provas do Ensino Fundamental com busca por conteúdos e explicações detalhadas.",
+  "instructions": "Escolha uma das 4 matérias nos cards iniciais, digite ou selecione o conteúdo da prova e responda às 15 questões. Se errar, leia a explicação e tente novamente até aprender.",
+  "duration": "3-5 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-30"
+  "createdAt": "2026-12-01"
 }
